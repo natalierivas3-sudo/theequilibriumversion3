@@ -12,8 +12,8 @@
 
 /* Dark mode: footer text was using the "white" color, which turns near-black in dark mode. */
 @media (prefers-color-scheme: dark) {
-    footer, footer .footer-row a { color: #F1F3F1; }
-    footer .brand-title { color: #F1F3F1 !important; } /* beats the inline var(--white) */
-    footer .footer-simple p, footer .footer-privacy { color: #C9D3CD; opacity: 1; }
-    footer a:hover { color: #F08A3C; }
+    footer, footer .footer-row a { color: #FFFFFF !important; opacity: 1 !important; }
+    footer .brand-title { color: #FFFFFF !important; } /* beats the inline var(--white) */
+    footer .footer-simple p, footer .footer-privacy, footer .footer-bottom, footer .footer-bottom p { color: #E8EEEA !important; opacity: 1 !important; }
+    footer a:hover { color: #F8A766 !important; }
 }
