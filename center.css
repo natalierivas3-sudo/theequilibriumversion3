@@ -9,3 +9,11 @@
 #surprisePanel .surprise-card { margin-inline: auto; }
 #surprisePanel .surprise-actions, #surprisePanel .surprise-note { justify-content: center; text-align: center; }
 #guidePanel .newcomer-row { justify-content: center; }
+
+/* Dark mode: footer text was using the "white" color, which turns near-black in dark mode. */
+@media (prefers-color-scheme: dark) {
+    footer, footer .footer-row a { color: #F1F3F1; }
+    footer .brand-title { color: #F1F3F1 !important; } /* beats the inline var(--white) */
+    footer .footer-simple p, footer .footer-privacy { color: #C9D3CD; opacity: 1; }
+    footer a:hover { color: #F08A3C; }
+}
