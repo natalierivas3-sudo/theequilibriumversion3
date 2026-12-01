@@ -28,5 +28,4 @@ Live: https://natalierivas3-sudo.github.io/the-equilibrium/
 
 - v3 update (Nov 25): tapping a plain "988" link now asks Call 988 or Text 988 first. Buttons already labeled "Call 988" or "Text 988" go straight through.
 - v3 update (Nov 29): footer text is now readable in dark mode.
-- v3 update (Nov 29): removed the Machine Minds Automation credit from the footer.
 - v3 update (Nov 29): tighter spacing above and inside the footer; footer colors now load with the page.
