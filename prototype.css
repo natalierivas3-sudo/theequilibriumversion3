@@ -948,3 +948,6 @@ img.about-photo { width: 88px; height: 88px; border-radius: 50%; object-fit: cov
 @keyframes rs-in { to { opacity: 1; } }
 @keyframes rs-twinkle { from { opacity: calc(var(--rs-star-o) * .35); } to { opacity: var(--rs-star-o); } }
 @keyframes rs-shimmer { from { opacity: .55; } to { opacity: 1; } }
+
+.spot-map-zoom { display: inline-flex; gap: 0.25rem; }
+.spot-map-zoom .btn[aria-pressed="true"] { background: var(--burnt-orange); color: #fff; border-color: var(--burnt-orange); }

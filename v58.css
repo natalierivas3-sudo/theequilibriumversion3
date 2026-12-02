@@ -60,7 +60,7 @@
     font-size: 0.78rem; font-weight: 600; background: var(--sage-light); color: var(--sage-dark);
 }
 /* Street map beyond campus: soft, so the campus drawing and pins stand out. */
-.osm-tiles { filter: grayscale(0.6) sepia(0.15); }
+.osm-tiles { filter: grayscale(0.35) sepia(0.1); }
 @media (prefers-color-scheme: dark) { .osm-tiles { filter: invert(1) hue-rotate(180deg) brightness(0.75) grayscale(0.5); } }
 
 /* ---------- Calm me: three main choices, a short check-in, the rest folded away ---------- */

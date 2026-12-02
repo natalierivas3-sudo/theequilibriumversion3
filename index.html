@@ -325,6 +325,10 @@ footer .footer-bottom { margin-top: 1.25rem !important; padding-top: 1rem !impor
                 <div class="spot-map-head">
                     <h3>Map</h3>
                     <span class="spot-map-count" id="spotMapCount"></span>
+                    <span class="spot-map-zoom" role="group" aria-label="Map view">
+                        <button type="button" class="btn btn-ghost btn-sm" data-map-view="all" aria-pressed="true">All spots</button>
+                        <button type="button" class="btn btn-ghost btn-sm" data-map-view="campus" aria-pressed="false">Campus</button>
+                    </span>
                     <button type="button" class="btn btn-ghost btn-sm" id="spotLocate">Show where I am</button>
                 </div>
                 <p class="spot-map-privacy">Optional. Your location stays on your device and is never saved or shared.</p>

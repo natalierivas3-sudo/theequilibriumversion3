@@ -51,7 +51,8 @@
         });
         map.fitBounds(bounds, { padding: [0, 0] });
         // Never zoom out past the drawn area, so there is no empty space around it.
-        const fitMin = () => map.setMinZoom(Math.max(11.5, map.getBoundsZoom(allBounds.pad(0.04), false) - 0.25));
+        // getBoundsZoom never goes below the current minimum, so clear it before measuring.
+        const fitMin = () => { map.options.minZoom = 0; map.setMinZoom(Math.max(9.5, map.getBoundsZoom(allBounds.pad(0.04), false) - 0.25)); };
         L.control.zoom({ position: "bottomright" }).addTo(map);
         map.attributionControl.setPrefix(false);
         // Let people scroll-zoom after they click into the map.
@@ -61,9 +62,9 @@
         // The whole area is drawn from OpenStreetMap data, so the map looks the same everywhere.
         map.attributionControl.addAttribution('Map data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors');
 
-        // Street map beyond campus (OpenStreetMap), faded so the campus drawing stays the focus.
+        // Street map beyond campus (OpenStreetMap), clear enough to read streets around every pin.
         // It loads on the live site; where a page blocks outside images, only the campus drawing shows.
-        L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, className: "osm-tiles", opacity: 0.55 }).addTo(map);
+        L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, className: "osm-tiles", opacity: 0.85 }).addTo(map);
 
         // Campus drawing, in the site's colors.
         const css = () => {
@@ -279,9 +280,23 @@
         const pinBounds = L.latLngBounds(campusPins);
         // Phones open fitted to the pins (bigger dots); wider screens open on the whole drawn area.
         const narrow = () => window.innerWidth < 700;
-        const openView = () => narrow()
-            ? map.fitBounds(pinBounds, { padding: [12, 12] })   // every pin in view, as large as possible
+        // Opens showing every spot (campus, Dell Med, coffee shops and day passes); "Campus" zooms in.
+        let view = "all";
+        const shownBounds = () => {
+            const b = L.latLngBounds([]);
+            Object.values(markers).forEach(m => { if (map.hasLayer(m)) b.extend(m.getLatLng()); });
+            return b.isValid() ? b : allBounds;
+        };
+        const campusView = () => narrow()
+            ? map.fitBounds(pinBounds, { padding: [12, 12] })
             : map.fitBounds(bounds, { padding: [0, 0] });
+        const openView = () => view === "campus" ? campusView() : map.fitBounds(shownBounds(), { padding: [28, 28] });
+        document.querySelectorAll("[data-map-view]").forEach(btn => btn.addEventListener("click", () => {
+            view = btn.dataset.mapView;
+            document.querySelectorAll("[data-map-view]").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+            openView();
+            track("map_view", { view });
+        }));
         openView();
         window.addEventListener("resize", fitMin);
         window.EQ_STUDY_MAP = { map, refresh: () => { map.invalidateSize(); fitMin(); syncPins(); if (!me) openView(); } };
