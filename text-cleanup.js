@@ -76,7 +76,8 @@
         "barton-springs-pool": [1, 1], "crowes-nest-farm": [1, 1], "natural-bridge-wildlife-ranch": [3, 3],
         "bennu-coffee": [1, 1], "epoch-coffee": [1, 1], "medici-guadalupe": [1, 1], "flightpath-coffee": [1, 1], "codependent-monkeynest": [1, 1],
         "os-cafe": [1, 1], "littlefield-cafe": [1, 1], "tower-burgers": [1, 1], "kinsolving-dining": [1, 1], "texas-expresso": [1, 1], "ufonda-truck": [1, 1],
-        "sweatpals": [0, 2], "posh-austin": [1, 3]
+        "sweatpals": [0, 2], "posh-austin": [1, 3],
+        "far-out-lounge": [0, 2], "west-china-tea-community": [0, 2], "west-china-tea-classes": [3, 3]
     };
     const LEVEL_WORDS = ["Free", "under $10", "about $10–25", "$25+"];
     function priceOf(r) {
@@ -98,7 +99,7 @@
         return `<span class="price" title="Price: ${label}" aria-label="Price: ${label}">${inner}</span>`;
     }
     if (typeof WELLNESS_RESOURCES !== "undefined") WELLNESS_RESOURCES.forEach(r => { r.price = priceOf(r); });
-    if (typeof STUDY_SPOTS !== "undefined") STUDY_SPOTS.forEach(s => { s.price = s.campus || s.free || /library/i.test(s.name) ? { min: 0, max: 0 } : { min: 1, max: 1 }; });
+    if (typeof STUDY_SPOTS !== "undefined") STUDY_SPOTS.forEach(s => { s.price = s.passLevel ? { min: s.passLevel, max: s.passLevel } : s.campus || s.free || /library/i.test(s.name) ? { min: 0, max: 0 } : { min: 1, max: 1 }; });
 
     window.EQ_TEXT = { sentenceCase, firstSentence, cleanHours, priceHtml };
 })();
