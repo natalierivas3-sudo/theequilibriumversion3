@@ -347,9 +347,9 @@ const DELL_MED_AREA_SPOTS = [
     { name: "Jo's Coffee — Symphony Square", type: "indoor", vibe: "social", hours: "Daily 7 AM–7 PM", openLate: false, outlets: false, coffeeNearby: true,
       area: "Near Dell Med", url: "https://joscoffee.com/symphony-square",
       tip: "Inside The Waller at Sabine St and E 11th, by Waterloo Park. Coffee, breakfast tacos and snacks." },
-    { name: "Morningbird", type: "indoor", vibe: "social", hours: "Mornings", openLate: false, outlets: false, coffeeNearby: true,
+    { name: "Morningbird", type: "indoor", vibe: "social", hours: "Daily 6:30 AM–6 PM", openLate: false, outlets: false, coffeeNearby: true,
       area: "Near Dell Med", url: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Morningbird, 701 E 11th St, Austin, TX"),
-      tip: "Walk-up coffee counter in the Renaissance Austin Downtown hotel lobby, 701 E 11th St, with lobby seating. Morning hours, so go early." }
+      tip: "Walk-up coffee counter in the Renaissance Austin Downtown hotel lobby, 701 E 11th St, with lobby seating." }
 ];
 if (typeof STUDY_SPOTS !== "undefined") STUDY_SPOTS.push(...DELL_MED_AREA_SPOTS.map(s => Object.assign({ campus: false, lastVerified: "2026-12-02" }, s)));
 
