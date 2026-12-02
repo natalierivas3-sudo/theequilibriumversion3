@@ -58,7 +58,7 @@ const SCROLL_SWAPS = [
         title: "Make something",
         how: "Doodle, color, or build something tiny. Skill doesn't matter.",
         why: "In a small study, 45 minutes of art making lowered cortisol in about 3 out of 4 adults, whether or not they had art experience. The study had no comparison group.",
-        source: "Kaimal et al., 2016, Art Therapy", url: "https://drexel.edu/news/archive/2016/june/art_hormone_levels_lower",
+        source: "Kaimal et al., 2016, Art Therapy", url: "https://www.tandfonline.com/doi/full/10.1080/07421656.2016.1166832",
         action: { prompt: true, label: "Give me a prompt →" }
     },
     {
