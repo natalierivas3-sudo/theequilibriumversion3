@@ -30,3 +30,4 @@ Live: https://natalierivas3-sudo.github.io/the-equilibrium/
 - v3 update (Nov 29): footer text is now readable in dark mode.
 - v3 update (Nov 29): tighter spacing above and inside the footer; footer colors now load with the page.
 - v3 update (Dec 2): calmer "Write down three good things": one line at a time with a 1-of-3 progress bar, three idea chips plus "More ideas", one main button (Next, then Save my three), "Try a different idea" as a quiet link, and the side list shortened to four ideas with "See all".
+- v3 update (Dec 2): "Was that helpful?" prompt (🥀 Not really · 🌱 A little · 🌻 Helped) about a second after someone uses a tool, then a link to the anonymous feedback form. Once per visit, never after crisis support; counts only the tap (quick_rating).

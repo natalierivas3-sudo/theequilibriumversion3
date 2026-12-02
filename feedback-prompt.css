@@ -1,0 +1,39 @@
+/* "Was that helpful?" prompt (feedback-prompt.js) */
+.fbp {
+    position: fixed; left: 50%; bottom: 16px; z-index: 9999; box-sizing: border-box;
+    width: min(420px, calc(100% - 24px)); padding: 18px 18px 16px;
+    transform: translate(-50%, 140%); transition: transform .35s ease;
+    background: #FFFFFF; color: #2C3531; border: 1px solid #D8DFDA; border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .18); font-size: 16px; line-height: 1.4;
+}
+.fbp.in { transform: translate(-50%, 0); }
+@media (prefers-reduced-motion: reduce) { .fbp { transition: none; } }
+.fbp-q { margin: 0 36px 12px 0; font-weight: 600; font-size: 17px; }
+.fbp-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.fbp-row button, .fbp-go {
+    min-height: 44px; padding: 0 16px; border-radius: 999px; font: inherit; font-size: 15px; cursor: pointer;
+    border: 1.5px solid #4A6B5D; background: transparent; color: #385246;
+    display: inline-flex; align-items: center; text-decoration: none;
+}
+.fbp-row button:hover { background: #E8EDE9; }
+.fbp-faces { gap: 10px; }
+.fbp-faces button {
+    flex: 1; flex-direction: column; justify-content: center; gap: 2px; min-height: 72px; border-radius: 14px; border-color: #E3DDD3;
+}
+.fbp-faces button span { font-size: 28px; line-height: 1; }
+.fbp-faces button small { font-size: 13px; color: #5A6660; }
+.fbp-go { background: #A84C00; border-color: #A84C00; color: #FFFFFF; font-weight: 600; }
+.fbp-go:hover { background: #8C3F00; }
+.fbp-x {
+    position: absolute; top: 6px; right: 6px; width: 44px; height: 44px; border: 0; background: transparent;
+    font-size: 24px; line-height: 1; color: #5A6660; cursor: pointer; border-radius: 50%;
+}
+.fbp-x:hover { background: #E8EDE9; }
+@media (prefers-color-scheme: dark) {
+    .fbp { background: #232825; color: #EEF2EF; border-color: #3A433E; }
+    .fbp-row button { color: #CFE0D6; border-color: #7FA392; }
+    .fbp-faces button { border-color: #3A433E; }
+    .fbp-faces button small { color: #B8C4BE; }
+    .fbp-row button:hover, .fbp-x:hover { background: #2E3531; }
+    .fbp-x { color: #B8C4BE; }
+}
