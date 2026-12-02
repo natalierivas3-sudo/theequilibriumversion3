@@ -587,6 +587,31 @@ a.icon-btn { text-decoration: none; display: inline-flex; align-items: center; }
 .gt-done-title { font-family: 'Lora', serif; font-size: 1.15rem; font-weight: 600; color: var(--sage-dark); }
 .gt-done-list { padding-left: 1.2rem; display: grid; gap: 0.25rem; color: var(--charcoal); }
 
+/* Calmer layout (Dec 2): one line at a time, fewer chips, quieter links */
+.gt-step-head { min-width: 0; display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; }
+.gt-step-label { font-size: 0.85rem; font-weight: 600; color: var(--sage-dark); }
+.gt-dots { display: inline-flex; gap: 0.35rem; }
+.gt-dot { width: 1.4rem; height: 0.35rem; border-radius: 3px; background: var(--line); }
+.gt-dot.on { background: var(--burnt-orange); }
+.gt-field { box-sizing: border-box; width: 100%; min-width: 0; display: flex; align-items: center; gap: 0.4rem; border: 1.5px solid var(--line); border-radius: 14px; background: var(--warm-ivory); padding: 0.2rem 0.3rem 0.2rem 0.2rem; }
+.gt-field:focus-within { border-color: var(--burnt-orange); }
+.gt-field .gt-input { width: 100%; border: 0; background: transparent; font-size: 1.05rem; min-height: 2.9rem; }
+.gt-field .gt-input:focus { outline: none; }
+.gt-field .gt-mic { border-color: transparent; background: transparent; width: 2.75rem; height: 2.75rem; }
+.gt-field .gt-mic.on { background: var(--burnt-orange); }
+.gt-chips { align-items: center; }
+.gt-nudge { font-size: 0.85rem; color: var(--text-soft); margin-right: 0.15rem; }
+.gt-more, .gt-link, .swap-more {
+    font: inherit; background: none; border: 0; cursor: pointer; padding: 0.35rem 0.4rem; min-height: 2.2rem;
+}
+.gt-more, .swap-more { font-size: 0.85rem; font-weight: 600; color: var(--burnt-orange); }
+.gt-actions { align-items: center; }
+.gt-link { font-size: 0.92rem; font-weight: 500; color: var(--sage-dark); min-height: 2.75rem; }
+.gt-link-under { text-decoration: underline; text-underline-offset: 3px; }
+.gt-more:hover, .gt-link:hover, .swap-more:hover { color: var(--burnt-orange); }
+.swap-more { display: block; margin: 0.25rem 0 0.15rem 0.35rem; }
+@media (max-width: 640px) { .gt-actions .btn { flex: 1 1 100%; } .gt-actions .gt-link { flex: 0 1 auto; } }
+
 .swap-panel > * { min-width: 0; }
 .gt-chips, .gt-list, .gt-journal { min-width: 0; }
 .gt-list { margin: 0; padding: 0; width: 100%; }

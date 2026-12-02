@@ -532,6 +532,8 @@
     const SWAP_BY_ID = new Map(SWAPS.concat(SETTINGS).map(x => [x.id, x]));
     const EVIDENCE_LABEL = { strong: "Strong evidence", good: "Good evidence", early: "Early evidence" };
     let featuredSwap = SWAPS.length ? SWAPS[0].id : null;
+    const SWAP_LIST_SHORT = 4;       // rows shown before "See all"
+    let swapShowAll = false;
     const swapTimer = { id: null, left: 0, running: false, handle: null, done: false };
 
     function swapTimerLabel(x) {
@@ -553,8 +555,10 @@
         </details>`;
     }
     /* ---------- Three good things: type, speak, or tap ---------- */
-    const GOOD_CHIPS = ["Family", "Friends", "Health", "Pets", "Nature", "Good food", "Rest", "Music", "A win at school", "Kindness", "Laughter", "Nice weather"];
-    const goodState = { items: ["", "", ""], saved: false };
+    // One line at a time, three quick picks up front, the rest behind "More ideas".
+    const GOOD_CHIPS_FIRST = ["Friends", "Good food", "A win at school"];
+    const GOOD_CHIPS = GOOD_CHIPS_FIRST.concat(["Family", "Health", "Pets", "Nature", "Rest", "Music", "Kindness", "Laughter", "Nice weather"]);
+    const goodState = { items: ["", "", ""], saved: false, step: 0, moreChips: false };
     const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
     let listening = null;
 
@@ -572,24 +576,31 @@
                 </div>
             </div>`;
         }
+        const i = goodState.step;
+        const chips = goodState.moreChips ? GOOD_CHIPS : GOOD_CHIPS_FIRST;
         return `<div class="gt-journal">
-            <div class="gt-chips" role="group" aria-label="Quick picks">
-                ${GOOD_CHIPS.map(c => `<button type="button" class="gt-chip${used.has(c.toLowerCase()) ? " active" : ""}" data-gt-chip="${esc(c)}" aria-pressed="${used.has(c.toLowerCase())}">${esc(c)}</button>`).join("")}
+            <div class="gt-step-head">
+                <label for="gt${i}" class="gt-step-label">Good thing ${i + 1} of 3</label>
+                <span class="gt-dots" aria-hidden="true">${[0, 1, 2].map(d => `<span class="gt-dot${d <= i ? " on" : ""}"></span>`).join("")}</span>
             </div>
-            <ol class="gt-list">
-                ${goodState.items.map((v, i) => `
-                <li>
-                    <label class="sr-only" for="gt${i}">Good thing ${i + 1}</label>
-                    <input type="text" id="gt${i}" class="gt-input" data-gt-input="${i}" value="${esc(v)}" maxlength="140" placeholder="${["Something good today", "Another one", "One more"][i]}" autocomplete="off">
-                    ${SpeechRec ? `<button type="button" class="gt-mic${listening === i ? " on" : ""}" data-gt-mic="${i}" aria-label="${listening === i ? "Stop listening" : `Say good thing ${i + 1}`}" title="Speak">${listening === i ? "■" : "🎤"}</button>` : ""}
-                </li>`).join("")}
-            </ol>
+            <div class="gt-field">
+                <input type="text" id="gt${i}" class="gt-input" data-gt-input="${i}" value="${esc(goodState.items[i])}" maxlength="140" placeholder="${["Something good today…", "Another one…", "One more…"][i]}" autocomplete="off" enterkeyhint="${i < 2 ? "next" : "done"}">
+                ${SpeechRec ? `<button type="button" class="gt-mic${listening === i ? " on" : ""}" data-gt-mic="${i}" aria-label="${listening === i ? "Stop listening" : `Say good thing ${i + 1}`}" title="Speak">${listening === i ? "■" : "🎤"}</button>` : ""}
+            </div>
+            <div class="gt-chips" role="group" aria-label="Need a nudge? Quick picks">
+                <span class="gt-nudge">Need a nudge?</span>
+                ${chips.map(c => `<button type="button" class="gt-chip${used.has(c.toLowerCase()) ? " active" : ""}" data-gt-chip="${esc(c)}" aria-pressed="${used.has(c.toLowerCase())}">${esc(c)}</button>`).join("")}
+                <button type="button" class="gt-more" data-gt-more aria-expanded="${goodState.moreChips}">${goodState.moreChips ? "Fewer" : "More ideas"}</button>
+            </div>
             <p class="gt-msg" id="gtMsg" hidden></p>
-            <div class="swap-actions">
-                <button type="button" class="btn btn-primary" data-gt-save>Save my three</button>
-                <button type="button" class="btn btn-ghost" data-swap-next>Another idea</button>
+            <div class="swap-actions gt-actions">
+                ${i < 2
+                    ? `<button type="button" class="btn btn-primary" data-gt-next>Next</button>`
+                    : `<button type="button" class="btn btn-primary" data-gt-save>Save my three</button>`}
+                ${i > 0 ? `<button type="button" class="gt-link" data-gt-back>Back</button>` : ""}
+                <button type="button" class="gt-link gt-link-under" data-swap-next>Try a different idea</button>
             </div>
-            <p class="gt-note">Saved only on this device.${SpeechRec ? " Voice uses your browser's speech service." : ""} Your keyboard's mic works too.</p>
+            <p class="gt-note">Saved only on this device.</p>
         </div>`;
     }
     function goodDaysThisWeek() {
@@ -628,28 +639,39 @@
         const el = e.target.closest("[data-gt-input]");
         if (el) goodState.items[+el.dataset.gtInput] = el.value;
     });
+    function gtNext() {
+        const i = goodState.step;
+        if (!goodState.items[i].trim()) { gtMsg("Write something small, or tap an idea."); document.getElementById("gt" + i)?.focus(); return; }
+        if (i < 2) { goodState.step = i + 1; gtRefresh("gt" + goodState.step); }
+        else gtSave();
+    }
+    function gtSave() {
+        const items = goodState.items.map(x => x.trim()).filter(Boolean);
+        if (!items.length) { gtMsg("Add at least one good thing first."); return; }
+        const log = store.get("eq-good", []); log.push({ t: Date.now(), items }); store.set("eq-good", log.slice(-60));
+        goodState.saved = true; track("good_things_saved", { count: items.length }); gtRefresh();
+    }
+    document.addEventListener("keydown", e => {
+        if (e.key === "Enter" && e.target.closest && e.target.closest("[data-gt-input]")) { e.preventDefault(); gtNext(); }
+    });
     document.addEventListener("click", e => {
         const chip = e.target.closest("[data-gt-chip]");
         if (chip) {
             const v = chip.dataset.gtChip;
+            const i = goodState.step;
             const at = goodState.items.findIndex(x => x.trim().toLowerCase() === v.toLowerCase());
             if (at >= 0) goodState.items[at] = "";                    // tap again to remove
-            else {
-                const empty = goodState.items.findIndex(x => !x.trim());
-                if (empty >= 0) goodState.items[empty] = v;
-                else { gtRefresh(); gtMsg("All three are filled. Clear one to swap it."); return; }
-            }
-            gtRefresh(); track("good_things_chip", { chip: v }); return;
+            else goodState.items[i] = v;                              // fills the line you're on
+            gtRefresh("gt" + i); track("good_things_chip", { chip: v }); return;
         }
+        if (e.target.closest("[data-gt-more]")) { goodState.moreChips = !goodState.moreChips; gtRefresh(); return; }
+        if (e.target.closest("[data-gt-next]")) { gtNext(); return; }
+        if (e.target.closest("[data-gt-back]")) { goodState.step = Math.max(0, goodState.step - 1); gtRefresh("gt" + goodState.step); return; }
         const mic = e.target.closest("[data-gt-mic]");
         if (mic) { gtListen(+mic.dataset.gtMic); return; }
-        if (e.target.closest("[data-gt-save]")) {
-            const items = goodState.items.map(x => x.trim()).filter(Boolean);
-            if (!items.length) { gtMsg("Add at least one good thing first."); return; }
-            const log = store.get("eq-good", []); log.push({ t: Date.now(), items }); store.set("eq-good", log.slice(-60));
-            goodState.saved = true; track("good_things_saved", { count: items.length }); gtRefresh(); return;
-        }
-        if (e.target.closest("[data-gt-edit]")) { goodState.saved = false; gtRefresh("gt0"); }
+        if (e.target.closest("[data-gt-save]")) { gtSave(); return; }
+        if (e.target.closest("[data-gt-edit]")) { goodState.saved = false; goodState.step = 0; gtRefresh("gt0"); }
+        if (e.target.closest("[data-swap-more]")) { swapShowAll = !swapShowAll; refreshSwapPanel("[data-swap-more]"); }
     });
 
     function swapPanelHtml() {
@@ -671,16 +693,17 @@
             </article>
 
             <div class="swap-list">
-                <p class="swap-list-label">More ways to put the phone down</p>
-                ${others.map(o => `
+                <p class="swap-list-label">Or put the phone down</p>
+                ${(swapShowAll ? others : others.slice(0, SWAP_LIST_SHORT)).map(o => `
                 <button type="button" class="swap-row" data-swap-pick="${esc(o.id)}">
                     <span class="swap-icon" aria-hidden="true">${o.icon || ""}</span>
                     <span class="swap-row-title">${esc(o.title)}</span>
                     <span class="swap-row-time">${o.minutes} min</span>
                 </button>`).join("")}
+                ${others.length > SWAP_LIST_SHORT ? `<button type="button" class="swap-more" data-swap-more aria-expanded="${swapShowAll}">${swapShowAll ? "Show fewer" : `See all ${others.length + (SETTINGS.length ? 1 : 0)} ideas →`}</button>` : ""}
             </div>
 
-            ${SETTINGS.length ? `
+            ${SETTINGS.length && (swapShowAll || others.length <= SWAP_LIST_SHORT) ? `
             <details class="swap-settings">
                 <summary><span class="swap-icon" aria-hidden="true">📱</span>Make scrolling less sticky <span class="swap-row-time">${SETTINGS.length} phone settings</span></summary>
                 ${SETTINGS.map(st => `

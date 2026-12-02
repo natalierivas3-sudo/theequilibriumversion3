@@ -49,7 +49,7 @@ const SCROLL_SWAPS = [
     {
         id: "three-good", icon: "✍️", kind: "swap", minutes: 3, evidence: "good",
         title: "Write down three good things",
-        how: "What went well today? Tiny counts. Type, speak, or tap a few below.",
+        how: "What went well today? Tiny counts.",
         why: "In a randomized trial, doing this nightly for a week raised happiness and lowered depressive symptoms for up to six months. Later studies found smaller but still positive effects.",
         source: "Seligman et al., 2005, American Psychologist", url: "https://pubmed.ncbi.nlm.nih.gov/16045394/"
     },

@@ -29,3 +29,4 @@ Live: https://natalierivas3-sudo.github.io/the-equilibrium/
 - v3 update (Nov 25): tapping a plain "988" link now asks Call 988 or Text 988 first. Buttons already labeled "Call 988" or "Text 988" go straight through.
 - v3 update (Nov 29): footer text is now readable in dark mode.
 - v3 update (Nov 29): tighter spacing above and inside the footer; footer colors now load with the page.
+- v3 update (Dec 2): calmer "Write down three good things": one line at a time with a 1-of-3 progress bar, three idea chips plus "More ideas", one main button (Next, then Save my three), "Try a different idea" as a quiet link, and the side list shortened to four ideas with "See all".
