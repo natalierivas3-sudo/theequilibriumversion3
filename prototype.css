@@ -428,6 +428,13 @@ a.icon-btn { text-decoration: none; display: inline-flex; align-items: center; }
 }
 .spot-pin-indoor { background: var(--burnt-orange); }
 .spot-pin-outdoor { background: var(--sage-green); }
+.spot-pin-paid { background: #6b4c9a; position: relative; }
+.spot-pin-paid::after { content: "$"; position: absolute; inset: 0; color: #fff; font: 700 11px/16px system-ui, sans-serif; text-align: center; }
+.spot-map-legend .spot-pin-paid::after { font-size: 8px; line-height: 10px; }
+.spot-pass { display: flex; align-items: center; gap: 0.45rem; margin: 0.5rem 0 0.2rem; padding: 0.4rem 0.6rem; border-radius: 8px; background: #efe9f7; color: #4a3470; font-weight: 600; font-size: 0.9rem; }
+.spot-pass .spot-pin { width: 16px; height: 16px; border-width: 2px; margin: 0; flex: none; }
+.spot-pass .spot-pin-paid::after { font-size: 9px; line-height: 12px; }
+.spot-pop-pass { margin: 0.35rem 0; padding: 0.3rem 0.5rem; border-radius: 6px; background: #efe9f7; color: #4a3470; font-weight: 600; }
 .spot-pin-approx { border-style: dashed; border-color: var(--charcoal); }
 .leaflet-marker-icon:focus-visible .spot-pin, .leaflet-marker-icon:hover .spot-pin { transform: scale(1.15); }
 

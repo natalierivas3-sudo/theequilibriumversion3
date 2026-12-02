@@ -99,7 +99,7 @@
         const moreMarkers = {};
         const pinIcon = (spot, geo) => L.divIcon({
             className: "",
-            html: `<span class="spot-pin spot-pin-${spot.type === "outdoor" ? "outdoor" : "indoor"}${geo.approx ? " spot-pin-approx" : ""}" aria-hidden="true"></span>`,
+            html: `<span class="spot-pin spot-pin-${spot.dayPass ? "paid" : spot.type === "outdoor" ? "outdoor" : "indoor"}${geo.approx ? " spot-pin-approx" : ""}" aria-hidden="true"></span>`,
             iconSize: [26, 26], iconAnchor: [13, 13], popupAnchor: [0, -12]
         });
         const dirUrl = g => `https://www.google.com/maps/dir/?api=1&travelmode=walking&destination=${g.lat},${g.lng}`;
@@ -108,6 +108,7 @@
                 s.openLate ? "Open late" : "", s.outlets ? "Outlets" : "", s.coffeeNearby ? "Coffee nearby" : "", s.nap ? "Nap spot" : ""].filter(Boolean);
             return `<div class="spot-pop">
                 <strong>${esc(s.name)}</strong>
+                ${s.dayPass ? `<p class="spot-pop-pass">Paid day pass: ${esc(s.dayPass)}</p>` : ""}
                 <div class="spot-pop-chips">${chips.map(c => `<span>${esc(c)}</span>`).join("")}</div>
                 ${s.hours ? `<p>Hours: ${esc(s.hours)}</p>` : ""}
                 ${s.tip ? `<p class="spot-pop-tip">${esc(s.tip)}</p>` : ""}

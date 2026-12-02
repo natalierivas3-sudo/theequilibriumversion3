@@ -211,5 +211,11 @@ const SPOT_GEO = {
   "lat": 30.27033,
   "lng": -97.734244,
   "approx": false
- }
+ },
+ "Dwell Coworking — Downtown": { lat: 30.259628, lng: -97.732506, approx: false },
+ "Dwell Coworking — Mueller": { lat: 30.3193203, lng: -97.7003703, approx: false },
+ "Dwell Coworking — Oak Hill": { lat: 30.2303936, lng: -97.8326524, approx: false },
+ "Dwell Coworking — West Gate": { lat: 30.2080431, lng: -97.8157938, approx: false },
+ "Dwell Coworking — Manchaca": { lat: 30.1227323, lng: -97.8116816, approx: true },
+ "Dwell Coworking — Four Points": { lat: 30.4187934, lng: -97.8384764, approx: false }
 };

@@ -157,6 +157,25 @@ const CAMPUS_EXTRAS = [
         url: "https://posh.vip/explore?location=custom&place=Austin,+TX&lat=30.267153&lng=-97.7430608", linkText: "Browse Austin events",
         tags: ["off campus", "events", "whats happening now", "community"], cost: "Price Varies", hours: "", lastVerified: "", source: "POSH"
     },
+    {
+        id: "far-out-lounge", title: "The Far Out Lounge & Stage", category: "explore", resourceType: "Community Resource", section: "Things to Do",
+        description: "Big outdoor music venue in far South Austin (8504 S Congress) with live local bands most nights, food trucks, picnic tables and free markets. Lots of shows are free or about $10 and many are all ages; check each event. Parking is limited, so rideshare.",
+        url: "https://www.thefaroutaustin.com/events.html", linkText: "See upcoming shows",
+        tags: ["off campus", "events", "community", "outdoors", "needs a car"], cost: "Price Varies", hours: "Daily from 11 AM, shows most evenings", lastVerified: "2026-12-02", source: "The Far Out Lounge"
+    },
+    // West China Tea House (1715 E 7th St): community nights vs. paid classes
+    {
+        id: "west-china-tea-community", title: "West China Tea — Community Nights", category: "connect", resourceType: "Community Resource", section: "Calm the Nervous System",
+        description: "Slow, low-key evenings around the tea table at an East Austin tea house: CommuniTEA nights (2nd and 4th Fridays), live Jazz in the Tea Garden on Sundays, and small group circles. Donation-based (suggested about $10–20), so you pay what you can. Check the calendar for this month's dates.",
+        url: "https://meet.westchinatea.com/spaces/5409804/events", linkText: "See upcoming tea nights",
+        tags: ["off campus", "events", "community", "mindfulness"], cost: "Donation-based", hours: "Evenings, see calendar", lastVerified: "2026-12-02", source: "West China Tea"
+    },
+    {
+        id: "west-china-tea-classes", title: "West China Tea — Tea Classes & Tastings", category: "connect", resourceType: "Class", section: "Calm the Nervous System",
+        description: "Paid, small-group classes if you want to learn something hands-on: Hot Tea University tastings (about $35, max 10 people) and gong fu cha workshops on traditional Chinese tea service (Intro about $65). Book ahead; spots are limited.",
+        url: "https://meet.westchinatea.com/collections/23140", linkText: "See classes & prices",
+        tags: ["off campus", "paid", "events", "mindfulness"], cost: "Paid", hours: "Select evenings, see calendar", lastVerified: "2026-12-02", source: "West China Tea"
+    },
     // Integral Care: Travis County's public mental health center
     {
         id: "integral-care-helpline", title: "Integral Care 24/7 Crisis Helpline", category: "support", resourceType: "Community Resource", section: "Crisis Support",
@@ -352,6 +371,26 @@ const DELL_MED_AREA_SPOTS = [
       tip: "Walk-up coffee counter in the Renaissance Austin Downtown hotel lobby, 701 E 11th St, with lobby seating." }
 ];
 if (typeof STUDY_SPOTS !== "undefined") STUDY_SPOTS.push(...DELL_MED_AREA_SPOTS.map(s => Object.assign({ campus: false, lastVerified: "2026-12-02" }, s)));
+
+// Paid coworking day passes (Dwell Coworking). Shown on the map in their own color with the price up front.
+const DWELL_BOOK = "https://www.dwellcoworking.com/coworking-day-passes";
+const DAY_PASS_SPOTS = [
+    { name: "Dwell Coworking — Downtown", dayPass: "$40 desk pass (with monitor) · $25 open seat", passLevel: 3, area: "East Downtown",
+      url: DWELL_BOOK + "/downtown-austin", tip: "1201 E Cesar Chavez St. Quiet coworking with call booths. Book online before you go." },
+    { name: "Dwell Coworking — Mueller", dayPass: "$25 desk pass (with monitor)", passLevel: 3, area: "Mueller",
+      url: DWELL_BOOK + "/mueller", tip: "1106 Clayton Ln, West Tower 5th floor. Book online before you go." },
+    { name: "Dwell Coworking — Oak Hill", dayPass: "$25 desk pass (with monitor)", passLevel: 3, area: "Oak Hill",
+      url: DWELL_BOOK + "/oak-hill", tip: "4220 Monterey Oaks Blvd, 3rd floor of the Community Center. Book online before you go." },
+    { name: "Dwell Coworking — West Gate", dayPass: "$25 desk pass (with monitor)", passLevel: 3, area: "South Austin",
+      url: DWELL_BOOK + "/west-gate", tip: "6800 West Gate Blvd, enter through Gateway Church. Book online before you go." },
+    { name: "Dwell Coworking — Manchaca", dayPass: "$20 desk pass (with monitor)", passLevel: 2, area: "Manchaca",
+      url: DWELL_BOOK + "/manchaca", tip: "11300 Old San Antonio Rd, Manchaca. Book online before you go." },
+    { name: "Dwell Coworking — Four Points", dayPass: "$25 desk pass", passLevel: 3, area: "Northwest Austin",
+      url: DWELL_BOOK + "/four-points", tip: "On the Concordia University Texas campus, Building B, Suite B202. Call ahead if you need a monitor." }
+];
+if (typeof STUDY_SPOTS !== "undefined") STUDY_SPOTS.push(...DAY_PASS_SPOTS.map(s => Object.assign({
+    campus: false, type: "indoor", vibe: "quiet", hours: "Weekdays, about 9 AM–5 PM (check booking)", openLate: false, outlets: true, coffeeNearby: true,
+    lastVerified: "2026-12-02" }, s)));
 
 // In-person "instead of doomscrolling" pick. Details from pinsbar.com/austin-faqs (Nov 2026).
 const PINS_MECHANICAL = {

@@ -1595,6 +1595,7 @@ function initEquilibrium() {
                         ${window.EQ_TEXT ? window.EQ_TEXT.priceHtml(spot.price) : ""}
                     </div>
                     <h3 class="res-title">${spot.name}</h3>
+                    ${spot.dayPass ? `<p class="spot-pass"><span class="spot-pin spot-pin-paid" aria-hidden="true"></span> Paid day pass: ${spot.dayPass}</p>` : ""}
                 </div>
                 <div class="res-footer">
                     <div class="res-tags-list">
