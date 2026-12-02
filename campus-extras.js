@@ -336,6 +336,23 @@ const WEST_CAMPUS_SPOTS = [
 ];
 if (typeof STUDY_SPOTS !== "undefined") STUDY_SPOTS.push(...WEST_CAMPUS_SPOTS.map(s => Object.assign({ campus: false, lastVerified: "" }, s)));
 
+/*
+ * NEAR DELL MED (Medical District / Symphony Square, a few blocks from the Health Learning Building).
+ * Student picks (Dec 2026). Addresses and hours from each place's own listing; locations from OpenStreetMap.
+ */
+const DELL_MED_AREA_SPOTS = [
+    { name: "Capitol Café — San Jacinto Blvd", type: "indoor", vibe: "social", hours: "6:30 AM–4 PM", openLate: false, outlets: false, coffeeNearby: true,
+      area: "Near Dell Med", url: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Capitol Cafe, 1836 San Jacinto Blvd, Austin, TX"),
+      tip: "Coffee, bagels and breakfast at 1836 San Jacinto Blvd, a few blocks from Dell Med. Inside a state office building, so weekend hours may differ." },
+    { name: "Jo's Coffee — Symphony Square", type: "indoor", vibe: "social", hours: "Daily 7 AM–7 PM", openLate: false, outlets: false, coffeeNearby: true,
+      area: "Near Dell Med", url: "https://joscoffee.com/symphony-square",
+      tip: "Inside The Waller at Sabine St and E 11th, by Waterloo Park. Coffee, breakfast tacos and snacks." },
+    { name: "Morningbird", type: "indoor", vibe: "social", hours: "Mornings", openLate: false, outlets: false, coffeeNearby: true,
+      area: "Near Dell Med", url: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Morningbird, 701 E 11th St, Austin, TX"),
+      tip: "Walk-up coffee counter in the Renaissance Austin Downtown hotel lobby, 701 E 11th St, with lobby seating. Morning hours, so go early." }
+];
+if (typeof STUDY_SPOTS !== "undefined") STUDY_SPOTS.push(...DELL_MED_AREA_SPOTS.map(s => Object.assign({ campus: false, lastVerified: "2026-12-02" }, s)));
+
 // In-person "instead of doomscrolling" pick. Details from pinsbar.com/austin-faqs (Nov 2026).
 const PINS_MECHANICAL = {
     id: "pins-mechanical", title: "Pins Mechanical Co. free arcade", category: "doomscroll", resourceType: "Community Resource", section: "Instead of Doomscrolling — Play",

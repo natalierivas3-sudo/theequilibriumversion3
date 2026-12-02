@@ -196,5 +196,20 @@ const SPOT_GEO = {
   "lat": 30.288,
   "lng": -97.7525,
   "approx": true
+ },
+ "Capitol Café — San Jacinto Blvd": {
+  "lat": 30.279543,
+  "lng": -97.736235,
+  "approx": false
+ },
+ "Jo's Coffee — Symphony Square": {
+  "lat": 30.271422,
+  "lng": -97.734536,
+  "approx": false
+ },
+ "Morningbird": {
+  "lat": 30.27033,
+  "lng": -97.734244,
+  "approx": false
  }
 };
