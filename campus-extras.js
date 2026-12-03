@@ -163,6 +163,12 @@ const CAMPUS_EXTRAS = [
         url: "https://www.thefaroutaustin.com/events.html", linkText: "See upcoming shows",
         tags: ["off campus", "events", "community", "outdoors", "needs a car"], cost: "Price Varies", hours: "Daily from 11 AM, shows most evenings", lastVerified: "2026-12-02", source: "The Far Out Lounge"
     },
+    {
+        id: "austin-dbt-associates", title: "Austin DBT Associates — DBT Therapy & Skills Classes", category: "support", resourceType: "Community Resource", section: "Mental Health / Support",
+        description: "DBT (dialectical behavior therapy) teaches concrete skills for intense emotions, distress and relationships. This Austin practice offers individual DBT, adult skills classes in person or virtual, teen and child programs, and DBT in Spanish. Out-of-network; they help you check reimbursement. Intake: 512-902-3282.",
+        url: "https://austindbtassociates.com/", linkText: "Visit Austin DBT Associates",
+        tags: ["off campus", "virtual", "paid", "therapy"], cost: "Price Varies", hours: "Call intake", lastVerified: "2026-12-03", source: "Austin DBT Associates"
+    },
     // West China Tea House (1715 E 7th St): community nights vs. paid classes
     {
         id: "west-china-tea-community", title: "West China Tea — Community Nights", category: "connect", resourceType: "Community Resource", section: "Calm the Nervous System",

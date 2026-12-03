@@ -77,7 +77,7 @@
         "bennu-coffee": [1, 1], "epoch-coffee": [1, 1], "medici-guadalupe": [1, 1], "flightpath-coffee": [1, 1], "codependent-monkeynest": [1, 1],
         "os-cafe": [1, 1], "littlefield-cafe": [1, 1], "tower-burgers": [1, 1], "kinsolving-dining": [1, 1], "texas-expresso": [1, 1], "ufonda-truck": [1, 1],
         "sweatpals": [0, 2], "posh-austin": [1, 3],
-        "far-out-lounge": [0, 2], "west-china-tea-community": [0, 2], "west-china-tea-classes": [3, 3]
+        "far-out-lounge": [0, 2], "austin-dbt-associates": [3, 3], "west-china-tea-community": [0, 2], "west-china-tea-classes": [3, 3]
     };
     const LEVEL_WORDS = ["Free", "under $10", "about $10–25", "$25+"];
     function priceOf(r) {
