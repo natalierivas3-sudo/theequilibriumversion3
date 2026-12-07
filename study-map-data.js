@@ -217,5 +217,6 @@ const SPOT_GEO = {
  "Dwell Coworking — Oak Hill": { lat: 30.2303936, lng: -97.8326524, approx: false },
  "Dwell Coworking — West Gate": { lat: 30.2080431, lng: -97.8157938, approx: false },
  "Dwell Coworking — Manchaca": { lat: 30.1227323, lng: -97.8116816, approx: true },
- "Dwell Coworking — Four Points": { lat: 30.4187934, lng: -97.8384764, approx: false }
+ "Dwell Coworking — Four Points": { lat: 30.4187934, lng: -97.8384764, approx: false },
+ "First Light Books": { lat: 30.30452, lng: -97.72975, approx: true }
 };

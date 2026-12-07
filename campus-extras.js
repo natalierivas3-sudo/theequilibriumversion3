@@ -378,6 +378,16 @@ const DELL_MED_AREA_SPOTS = [
 ];
 if (typeof STUDY_SPOTS !== "undefined") STUDY_SPOTS.push(...DELL_MED_AREA_SPOTS.map(s => Object.assign({ campus: false, lastVerified: "2026-12-02" }, s)));
 
+/*
+ * HYDE PARK (north of campus, along Speedway). Added Dec 2026 from the shop's own site and press coverage.
+ */
+const HYDE_PARK_SPOTS = [
+    { name: "First Light Books", type: "indoor", vibe: "social", hours: "Coffee window from 7 AM; shop daily 9 AM–9 PM", openLate: false, outlets: false, coffeeNearby: true,
+      area: "Hyde Park", url: "https://www.firstlightaustin.com/",
+      tip: "Bookshop and café in the old Hyde Park post office, 4300 Speedway, with a shaded courtyard. Weekends are screen-free inside, so laptops go to the outdoor tables. Outlets are limited." }
+];
+if (typeof STUDY_SPOTS !== "undefined") STUDY_SPOTS.push(...HYDE_PARK_SPOTS.map(s => Object.assign({ campus: false, lastVerified: "2026-12-06" }, s)));
+
 // Paid coworking day passes (Dwell Coworking). Shown on the map in their own color with the price up front.
 const DWELL_BOOK = "https://www.dwellcoworking.com/coworking-day-passes";
 const DAY_PASS_SPOTS = [
