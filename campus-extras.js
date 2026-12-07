@@ -384,7 +384,7 @@ if (typeof STUDY_SPOTS !== "undefined") STUDY_SPOTS.push(...DELL_MED_AREA_SPOTS.
 const HYDE_PARK_SPOTS = [
     { name: "First Light Books", type: "indoor", vibe: "social", hours: "Coffee window from 7 AM; shop daily 9 AM–9 PM", openLate: false, outlets: false, coffeeNearby: true,
       area: "Hyde Park", url: "https://www.firstlightaustin.com/",
-      tip: "Bookshop and café in the old Hyde Park post office, 4300 Speedway, with a shaded courtyard. Weekends are screen-free inside, so laptops go to the outdoor tables. Outlets are limited." }
+      tip: "Bookshop and café in the old Hyde Park post office, 4300 Speedway Unit 104 (at 43rd St), with a shaded courtyard. Weekends are screen-free inside, so laptops go to the outdoor tables. Outlets are limited." }
 ];
 if (typeof STUDY_SPOTS !== "undefined") STUDY_SPOTS.push(...HYDE_PARK_SPOTS.map(s => Object.assign({ campus: false, lastVerified: "2026-12-06" }, s)));
 
