@@ -15,7 +15,7 @@
         "Wellness Restroom Campus Volunteer Exhibits Ideas All Spots Late Nearby Free Paid Varies Students Dusk Fall").split(" "));
     // Names that contain one of those words and must stay as written.
     const KEEP_PHRASES = ["Bennu Coffee", "Epoch Coffee", "Creative Reuse", "Insight Timer", "Gregory Gym", "Zilker Park",
-        "Barton Springs", "Art Garage", "Animal World", "Jester King", "Elisabet Ney", "Integral Care", "988 Lifeline"];
+        "Barton Springs", "Art Garage", "Create Studio ATX", "Animal World", "Jester King", "Elisabet Ney", "Integral Care", "988 Lifeline"];
 
     function sentenceCase(str) {
         if (!str) return str;

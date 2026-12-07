@@ -33,7 +33,7 @@
             "austin-eco-counter", "austin-parks", "austin-parks-map", "zilker-park", "harry-ransom-center", "elisabet-ney-museum",
             "aac-volunteer", "austin-pets-alive", "austin-meditation-community"],
         around: ["recreational-sports-center", "gregory-gym", "texercise", "barton-springs-pool", "zilker-park",
-            "barton-creek-greenbelt", "purrfecto-cat-lounge", "the-art-garage", "blanton-museum", "elisabet-ney-museum",
+            "barton-creek-greenbelt", "purrfecto-cat-lounge", "the-art-garage", "create-studio-atx", "blanton-museum", "elisabet-ney-museum",
             "harry-ransom-center", "bennu-coffee", "epoch-coffee", "medici-guadalupe", "flightpath-coffee",
             "codependent-monkeynest", "visit-austin-arts", "rose-shine-yoga", "apl-yoga-meditation", "fitness-in-the-park"],
         connect: ["cmhc-groups", "intramural-sports", "campus-pickleball", "austin-sand-volleyball", "austin-soccer-fields",

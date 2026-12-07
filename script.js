@@ -525,6 +525,21 @@ const WELLNESS_RESOURCES = [
     },
 
 {
+    id: "create-studio-atx",
+    title: "Create Studio ATX (paid open studio & workshops)",
+    category: "break",
+    resourceType: "Community Resource",
+    section: "Art & Creativity",
+    description: "Paid craft studio with 2-hour open studio sessions ($25 per person) and ticketed workshops from about $20. Open studio is all ages and popular with families, so expect kids; adults can come alone. Workshops include watercolor, collage, embroidery, cross stitch, felt and seasonal crafts. 2438 W Anderson Ln, Suite C-2.",
+    url: "https://shop.create-studioatx.com/pages/open-studio",
+    linkText: "See open studio & workshops",
+    tags: ["off campus", "art"],
+    cost: "Paid",
+    hours: "Open studio Fri–Sat 10 AM–6 PM, Sun 10 AM–4 PM",
+    lastVerified: "2026-12-06",
+    source: "Official business website"
+},
+{
     id: "austin-creative-reuse",
     title: "Austin Creative Reuse Events",
     category: "break",
